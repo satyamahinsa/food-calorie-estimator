@@ -1,0 +1,318 @@
+# Maps the 101 Food-101 classes to nutrition table entries, and to usual portion weights.
+# Read by src.nutrition101. No nutrition numbers are written here; all of them are read from source files in data/raw/nutrition/.
+#
+# nutrition.method: direct = an entry for that dish; proxy = the closest entry (an estimate); recipe = several entries combined.
+# portion.method: source = portion weight from the same entry (USDA "Quantity not specified", or the Canadian table serving);
+#                 analog = portion weight from another, similar USDA entry; missing = no source yet, not counted.
+# Sources: fndds = USDA FNDDS 2021-2023 (released 2024-10-31); ciqual = ANSES-CIQUAL 2020;
+#          cnf = Health Canada, Nutrient Value of Some Common Foods 2008, Table 12; mext = Standard Tables of Food Composition in Japan (8th edition), MEXT.
+classes:
+  apple_pie:
+    nutrition: {source: fndds, code: 2707995, method: direct}
+    portion: {method: source}
+  baby_back_ribs:
+    nutrition: {source: fndds, code: 2705894, method: direct}
+    portion: {method: source}
+  baklava:
+    nutrition: {source: fndds, code: 2708044, method: direct}
+    portion: {method: source}
+  beef_carpaccio:
+    nutrition: {source: ciqual, code: 25538, method: direct}
+    portion: {method: analog, source: fndds, code: 2706394, note: "Portion weight from Steak tartare (USDA); carpaccio is sliced thin and its portion can be smaller."}
+  beef_tartare:
+    nutrition: {source: fndds, code: 2706394, method: direct}
+    portion: {method: source}
+  beet_salad:
+    nutrition: {source: fndds, code: 2710071, method: proxy, note: "pickled beets; another name in the table: beet salad"}
+    portion: {method: source}
+  beignets:
+    nutrition: {source: fndds, code: 2708071, method: direct}
+    portion: {method: source}
+  bibimbap:
+    nutrition: {source: fndds, code: 2708950, method: direct}
+    portion: {method: source}
+  bread_pudding:
+    nutrition: {source: fndds, code: 2705680, method: direct}
+    portion: {method: source}
+  breakfast_burrito:
+    nutrition: {source: fndds, code: 2707343, method: direct}
+    portion: {method: source}
+  bruschetta:
+    nutrition: {source: fndds, code: 2707652, method: direct}
+    portion: {method: source}
+  caesar_salad:
+    nutrition: {source: fndds, code: 2709591, method: proxy, note: "without sauce"}
+    portion: {method: source}
+  cannoli:
+    nutrition: {source: fndds, code: 2708052, method: direct}
+    portion: {method: source}
+  caprese_salad:
+    nutrition: {source: fndds, code: 2705818, method: direct}
+    portion: {method: source}
+  carrot_cake:
+    nutrition: {source: fndds, code: 2707859, method: direct}
+    portion: {method: source}
+  ceviche:
+    nutrition: {source: fndds, code: 2706463, method: direct}
+    portion: {method: source}
+  cheesecake:
+    nutrition: {source: fndds, code: 2707861, method: direct}
+    portion: {method: source}
+  cheese_plate:
+    nutrition: {source: fndds, code: 2705704, method: proxy, note: "cheese only, without bread or fruit"}
+    portion: {method: source}
+  chicken_curry:
+    nutrition: {source: fndds, code: 2706437, method: direct}
+    portion: {method: source}
+  chicken_quesadilla:
+    nutrition: {source: fndds, code: 2708593, method: direct}
+    portion: {method: source}
+  chicken_wings:
+    nutrition: {source: fndds, code: 2706056, method: direct}
+    portion: {method: source}
+  chocolate_cake:
+    nutrition: {source: fndds, code: 2707868, method: direct}
+    portion: {method: source}
+  chocolate_mousse:
+    nutrition: {source: fndds, code: 2705698, method: direct}
+    portion: {method: source}
+  churros:
+    nutrition: {source: fndds, code: 2708070, method: direct}
+    portion: {method: source}
+  clam_chowder:
+    nutrition: {source: fndds, code: 2707139, method: direct}
+    portion: {method: source}
+  club_sandwich:
+    nutrition: {source: fndds, code: 2706997, method: direct}
+    portion: {method: source}
+  crab_cakes:
+    nutrition: {source: fndds, code: 2706549, method: direct}
+    portion: {method: source}
+  creme_brulee:
+    nutrition: {source: fndds, code: 2705684, method: direct}
+    portion: {method: source}
+  croque_madame:
+    nutrition: {source: ciqual, code: 25542, method: direct}
+    portion: {method: analog, source: fndds, code: 2706965, note: "Portion weight from Ham sandwich on white, with cheese (USDA), without the egg on top."}
+  cup_cakes:
+    nutrition: {source: fndds, code: 2707853, method: direct}
+    portion: {method: source}
+  deviled_eggs:
+    nutrition: {source: fndds, code: 2707181, method: direct}
+    portion: {method: source}
+  donuts:
+    nutrition: {source: fndds, code: 2708062, method: direct}
+    portion: {method: source}
+  dumplings:
+    nutrition: {source: fndds, code: 2708708, method: direct}
+    portion: {method: source}
+  edamame:
+    nutrition: {source: fndds, code: 2707436, method: direct}
+    portion: {method: source}
+  eggs_benedict:
+    nutrition: {source: fndds, code: 2707180, method: direct}
+    portion: {method: source}
+  escargots:
+    nutrition: {source: fndds, code: 2706368, method: direct}
+    portion: {method: source}
+  falafel:
+    nutrition: {source: fndds, code: 2707408, method: direct}
+    portion: {method: source}
+  filet_mignon:
+    nutrition: {source: fndds, code: 2705841, method: direct}
+    portion: {method: source}
+  fish_and_chips:
+    nutrition:
+      method: recipe
+      parts: [{source: fndds, code: 2706244}, {source: fndds, code: 2709456}]
+      note: "Fried cod + french fries, one USDA portion each"
+    portion: {method: source}
+  foie_gras:
+    nutrition: {source: ciqual, code: 8331, method: direct}
+    portion: {method: analog, source: fndds, code: 2706213, note: "Portion weight from Liverwurst (USDA)."}
+  french_fries:
+    nutrition: {source: fndds, code: 2709456, method: direct}
+    portion: {method: source}
+  french_onion_soup:
+    nutrition: {source: fndds, code: 2710108, method: direct}
+    portion: {method: source}
+  french_toast:
+    nutrition: {source: fndds, code: 2708331, method: direct}
+    portion: {method: source}
+  fried_calamari:
+    nutrition: {source: fndds, code: 2706334, method: direct}
+    portion: {method: source}
+  fried_rice:
+    nutrition: {source: fndds, code: 2708952, method: direct}
+    portion: {method: source}
+  frozen_yogurt:
+    nutrition: {source: fndds, code: 2705451, method: direct}
+    portion: {method: source}
+  garlic_bread:
+    nutrition: {source: fndds, code: 2707626, method: direct}
+    portion: {method: source}
+  gnocchi:
+    nutrition: {source: fndds, code: 2708722, method: direct}
+    portion: {method: source}
+  greek_salad:
+    nutrition: {source: fndds, code: 2709830, method: proxy, note: "without sauce"}
+    portion: {method: source}
+  grilled_cheese_sandwich:
+    nutrition: {source: fndds, code: 2705801, method: direct}
+    portion: {method: source}
+  grilled_salmon:
+    nutrition: {source: fndds, code: 2706287, method: direct}
+    portion: {method: source}
+  guacamole:
+    nutrition: {source: fndds, code: 2709307, method: direct}
+    portion: {method: source}
+  gyoza:
+    nutrition: {source: fndds, code: 2708705, method: direct}
+    portion: {method: source}
+  hamburger:
+    nutrition: {source: fndds, code: 2706920, method: direct}
+    portion: {method: source}
+  hot_and_sour_soup:
+    nutrition: {source: fndds, code: 2707136, method: direct}
+    portion: {method: source}
+  hot_dog:
+    nutrition: {source: fndds, code: 2706166, method: direct}
+    portion: {method: source}
+  huevos_rancheros:
+    nutrition: {source: fndds, code: 2707191, method: direct}
+    portion: {method: source}
+  hummus:
+    nutrition: {source: fndds, code: 2707402, method: direct}
+    portion: {method: source}
+  ice_cream:
+    nutrition: {source: fndds, code: 2705629, method: direct}
+    portion: {method: source}
+  lasagna:
+    nutrition: {source: fndds, code: 2708750, method: direct}
+    portion: {method: source}
+  lobster_bisque:
+    nutrition: {source: fndds, code: 2707140, method: direct}
+    portion: {method: source}
+  lobster_roll_sandwich:
+    nutrition: {source: fndds, code: 2707039, method: direct, note: "Seafood salad sandwich; USDA lists lobster salad as one of its fillings"}
+    portion: {method: source}
+  macaroni_and_cheese:
+    nutrition: {source: fndds, code: 2708811, method: direct}
+    portion: {method: source}
+  macarons:
+    nutrition: {source: ciqual, code: 23024, method: direct}
+    portion: {method: analog, source: fndds, code: 2707936, note: "Portion weight from Cookie, macaroon (USDA), a coconut cookie of similar size."}
+  miso_soup:
+    nutrition: {source: fndds, code: 2707455, method: direct}
+    portion: {method: source}
+  mussels:
+    nutrition: {source: fndds, code: 2706350, method: direct}
+    portion: {method: source}
+  nachos:
+    nutrition: {source: fndds, code: 2708576, method: direct}
+    portion: {method: source}
+  omelette:
+    nutrition: {source: fndds, code: 2707198, method: direct}
+    portion: {method: source}
+  onion_rings:
+    nutrition: {source: fndds, code: 2710055, method: direct}
+    portion: {method: source}
+  oysters:
+    nutrition: {source: fndds, code: 2706351, method: direct}
+    portion: {method: source}
+  pad_thai:
+    nutrition: {source: fndds, code: 2708804, method: direct}
+    portion: {method: source}
+  paella:
+    nutrition: {source: fndds, code: 2706723, method: direct}
+    portion: {method: source}
+  pancakes:
+    nutrition: {source: fndds, code: 2708294, method: direct}
+    portion: {method: source}
+  panna_cotta:
+    nutrition: {source: ciqual, code: 19685, method: direct}
+    portion: {method: analog, source: fndds, code: 2705682, note: "Portion weight from Custard (USDA)."}
+  peking_duck:
+    nutrition: {source: fndds, code: 2706141, method: direct}
+    portion: {method: source}
+  pho:
+    nutrition: {source: fndds, code: 2707124, method: direct}
+    portion: {method: source}
+  pizza:
+    nutrition: {source: fndds, code: 2708614, method: direct}
+    portion: {method: source}
+  pork_chop:
+    nutrition: {source: fndds, code: 2705866, method: direct}
+    portion: {method: source}
+  poutine:
+    nutrition: {source: cnf, code: "Poutine", method: direct}
+    portion: {method: source}
+  prime_rib:
+    nutrition: {source: fndds, code: 2705828, method: direct}
+    portion: {method: source}
+  pulled_pork_sandwich:
+    nutrition: {source: fndds, code: 2706975, method: direct}
+    portion: {method: source}
+  ramen:
+    nutrition: {source: fndds, code: 2709153, method: direct}
+    portion: {method: source}
+  ravioli:
+    nutrition: {source: fndds, code: 2708761, method: direct}
+    portion: {method: source}
+  red_velvet_cake:
+    nutrition: {source: fndds, code: 2707884, method: direct}
+    portion: {method: source}
+  risotto:
+    nutrition: {source: fndds, code: 2709094, method: direct}
+    portion: {method: source}
+  samosa:
+    nutrition: {source: fndds, code: 2708730, method: direct}
+    portion: {method: source}
+  sashimi:
+    nutrition: {source: fndds, code: 2706284, method: proxy, note: "raw salmon"}
+    portion: {method: source}
+  scallops:
+    nutrition: {source: fndds, code: 2706357, method: direct}
+    portion: {method: source}
+  seaweed_salad:
+    nutrition: {source: fndds, code: 2709990, method: proxy, note: "cooked seaweed with oil"}
+    portion: {method: source}
+  shrimp_and_grits:
+    nutrition:
+      method: recipe
+      parts: [{source: fndds, code: 2706360}, {source: fndds, code: 2708363}]
+      note: "Shrimp + grits, one USDA portion each; without sauce"
+    portion: {method: source}
+  spaghetti_bolognese:
+    nutrition: {source: fndds, code: 2708837, method: direct}
+    portion: {method: source}
+  spaghetti_carbonara:
+    nutrition: {source: fndds, code: 2708861, method: proxy, note: "pasta in cream sauce with meat"}
+    portion: {method: source}
+  spring_rolls:
+    nutrition: {source: fndds, code: 2708702, method: direct}
+    portion: {method: source}
+  steak:
+    nutrition: {source: fndds, code: 2705824, method: direct}
+    portion: {method: source}
+  strawberry_shortcake:
+    nutrition: {source: fndds, code: 2707896, method: direct}
+    portion: {method: source}
+  sushi:
+    nutrition: {source: fndds, code: 2708959, method: direct}
+    portion: {method: source}
+  tacos:
+    nutrition: {source: fndds, code: 2708514, method: direct}
+    portion: {method: source}
+  takoyaki:
+    nutrition: {source: mext, code: "18053", method: proxy, label: Okonomiyaki, note: "Okonomiyaki: a similar batter of flour, egg, and cabbage; takoyaki is filled with octopus. Takoyaki is not in USDA, CIQUAL, or the Japanese table."}
+    portion: {method: missing}
+  tiramisu:
+    nutrition: {source: fndds, code: 2705702, method: direct}
+    portion: {method: source}
+  tuna_tartare:
+    nutrition: {source: fndds, code: 2706308, method: proxy, note: "raw tuna, without sauce"}
+    portion: {method: source}
+  waffles:
+    nutrition: {source: fndds, code: 2708312, method: direct}
+    portion: {method: source}

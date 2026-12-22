@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+testpaths = ["src/tests", "backend/tests", "tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 130
+extend-exclude = ["notebooks", "reports"]
+
+[tool.ruff.lint]
+# E501: enforce the line length above (not in ruff's default rules).
+extend-select = ["E501"]

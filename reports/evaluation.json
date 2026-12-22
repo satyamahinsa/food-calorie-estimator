@@ -1,0 +1,886 @@
+{
+  "model": "ConvNeXt-Tiny",
+  "dishes": 101,
+  "photos": 25250,
+  "top1": 0.8982,
+  "top1_ci": [
+    0.8947,
+    0.9019
+  ],
+  "top3": 0.9648,
+  "top5": 0.9782,
+  "train_photos": 68030,
+  "threshold": 0.55,
+  "sure": 0.9398,
+  "accuracy_sure": 0.9309,
+  "accuracy_unsure": 0.3868,
+  "compared": [
+    {
+      "model": "EfficientNet-B0",
+      "top1": 0.8433,
+      "size_mb": 15.0,
+      "median_ms": 21.5
+    },
+    {
+      "model": "ConvNeXt-Tiny",
+      "top1": 0.8587,
+      "size_mb": 55.9,
+      "median_ms": 91.5
+    }
+  ],
+  "val_photos": 7575,
+  "best": [
+    {
+      "name": "Edamame",
+      "recall": 1.0,
+      "photos": 250
+    },
+    {
+      "name": "Pad thai",
+      "recall": 0.988,
+      "photos": 250
+    },
+    {
+      "name": "Deviled eggs",
+      "recall": 0.976,
+      "photos": 250
+    },
+    {
+      "name": "Frozen yogurt",
+      "recall": 0.976,
+      "photos": 250
+    },
+    {
+      "name": "Macarons",
+      "recall": 0.976,
+      "photos": 250
+    }
+  ],
+  "worst": [
+    {
+      "name": "Steak",
+      "recall": 0.648,
+      "photos": 250
+    },
+    {
+      "name": "Pork chop",
+      "recall": 0.732,
+      "photos": 250
+    },
+    {
+      "name": "Foie gras",
+      "recall": 0.744,
+      "photos": 250
+    },
+    {
+      "name": "Apple pie",
+      "recall": 0.748,
+      "photos": 250
+    },
+    {
+      "name": "Bread pudding",
+      "recall": 0.76,
+      "photos": 250
+    },
+    {
+      "name": "Chocolate mousse",
+      "recall": 0.768,
+      "photos": 250
+    },
+    {
+      "name": "Filet mignon",
+      "recall": 0.772,
+      "photos": 250
+    },
+    {
+      "name": "Chocolate cake",
+      "recall": 0.78,
+      "photos": 250
+    },
+    {
+      "name": "Ceviche",
+      "recall": 0.784,
+      "photos": 250
+    },
+    {
+      "name": "Risotto",
+      "recall": 0.788,
+      "photos": 250
+    }
+  ],
+  "confused": [
+    {
+      "a": "Filet mignon",
+      "b": "Steak",
+      "photos": 63
+    },
+    {
+      "a": "Prime rib",
+      "b": "Steak",
+      "photos": 39
+    },
+    {
+      "a": "Chocolate cake",
+      "b": "Chocolate mousse",
+      "photos": 38
+    },
+    {
+      "a": "Beef tartare",
+      "b": "Tuna tartare",
+      "photos": 28
+    },
+    {
+      "a": "Pork chop",
+      "b": "Steak",
+      "photos": 25
+    },
+    {
+      "a": "Apple pie",
+      "b": "Bread pudding",
+      "photos": 24
+    },
+    {
+      "a": "Ceviche",
+      "b": "Tuna tartare",
+      "photos": 23
+    },
+    {
+      "a": "Dumplings",
+      "b": "Gyoza",
+      "photos": 23
+    },
+    {
+      "a": "Crab cakes",
+      "b": "Falafel",
+      "photos": 22
+    },
+    {
+      "a": "Clam chowder",
+      "b": "Lobster bisque",
+      "photos": 20
+    }
+  ],
+  "per_class": [
+    {
+      "class_id": "apple_pie",
+      "recall": 0.748,
+      "photos": 250,
+      "confused_with": "Bread pudding",
+      "confused_photos": 14
+    },
+    {
+      "class_id": "baby_back_ribs",
+      "recall": 0.904,
+      "photos": 250,
+      "confused_with": "Steak",
+      "confused_photos": 7
+    },
+    {
+      "class_id": "baklava",
+      "recall": 0.948,
+      "photos": 250,
+      "confused_with": "Apple pie",
+      "confused_photos": 5
+    },
+    {
+      "class_id": "beef_carpaccio",
+      "recall": 0.908,
+      "photos": 250,
+      "confused_with": "Tuna tartare",
+      "confused_photos": 5
+    },
+    {
+      "class_id": "beef_tartare",
+      "recall": 0.9,
+      "photos": 250,
+      "confused_with": "Tuna tartare",
+      "confused_photos": 10
+    },
+    {
+      "class_id": "beet_salad",
+      "recall": 0.856,
+      "photos": 250,
+      "confused_with": "Caesar salad",
+      "confused_photos": 5
+    },
+    {
+      "class_id": "beignets",
+      "recall": 0.936,
+      "photos": 250,
+      "confused_with": "Donuts",
+      "confused_photos": 6
+    },
+    {
+      "class_id": "bibimbap",
+      "recall": 0.96,
+      "photos": 250,
+      "confused_with": "Ramen",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "bread_pudding",
+      "recall": 0.76,
+      "photos": 250,
+      "confused_with": "Apple pie",
+      "confused_photos": 10
+    },
+    {
+      "class_id": "breakfast_burrito",
+      "recall": 0.84,
+      "photos": 250,
+      "confused_with": "Chicken quesadilla",
+      "confused_photos": 8
+    },
+    {
+      "class_id": "bruschetta",
+      "recall": 0.86,
+      "photos": 250,
+      "confused_with": "Caprese salad",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "caesar_salad",
+      "recall": 0.944,
+      "photos": 250,
+      "confused_with": "Greek salad",
+      "confused_photos": 5
+    },
+    {
+      "class_id": "cannoli",
+      "recall": 0.972,
+      "photos": 250,
+      "confused_with": "Beignets",
+      "confused_photos": 2
+    },
+    {
+      "class_id": "caprese_salad",
+      "recall": 0.928,
+      "photos": 250,
+      "confused_with": "Beet salad",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "carrot_cake",
+      "recall": 0.884,
+      "photos": 250,
+      "confused_with": "Red velvet cake",
+      "confused_photos": 5
+    },
+    {
+      "class_id": "ceviche",
+      "recall": 0.784,
+      "photos": 250,
+      "confused_with": "Tuna tartare",
+      "confused_photos": 14
+    },
+    {
+      "class_id": "cheese_plate",
+      "recall": 0.948,
+      "photos": 250,
+      "confused_with": "Beef tartare",
+      "confused_photos": 1
+    },
+    {
+      "class_id": "cheesecake",
+      "recall": 0.804,
+      "photos": 250,
+      "confused_with": "Strawberry shortcake",
+      "confused_photos": 7
+    },
+    {
+      "class_id": "chicken_curry",
+      "recall": 0.852,
+      "photos": 250,
+      "confused_with": "Pad thai",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "chicken_quesadilla",
+      "recall": 0.888,
+      "photos": 250,
+      "confused_with": "Breakfast burrito",
+      "confused_photos": 6
+    },
+    {
+      "class_id": "chicken_wings",
+      "recall": 0.916,
+      "photos": 250,
+      "confused_with": "Baby back ribs",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "chocolate_cake",
+      "recall": 0.78,
+      "photos": 250,
+      "confused_with": "Chocolate mousse",
+      "confused_photos": 21
+    },
+    {
+      "class_id": "chocolate_mousse",
+      "recall": 0.768,
+      "photos": 250,
+      "confused_with": "Chocolate cake",
+      "confused_photos": 17
+    },
+    {
+      "class_id": "churros",
+      "recall": 0.956,
+      "photos": 250,
+      "confused_with": "Onion rings",
+      "confused_photos": 2
+    },
+    {
+      "class_id": "clam_chowder",
+      "recall": 0.916,
+      "photos": 250,
+      "confused_with": "Lobster bisque",
+      "confused_photos": 10
+    },
+    {
+      "class_id": "club_sandwich",
+      "recall": 0.932,
+      "photos": 250,
+      "confused_with": "Grilled cheese sandwich",
+      "confused_photos": 10
+    },
+    {
+      "class_id": "crab_cakes",
+      "recall": 0.856,
+      "photos": 250,
+      "confused_with": "Falafel",
+      "confused_photos": 9
+    },
+    {
+      "class_id": "creme_brulee",
+      "recall": 0.948,
+      "photos": 250,
+      "confused_with": "Panna cotta",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "croque_madame",
+      "recall": 0.944,
+      "photos": 250,
+      "confused_with": "Eggs Benedict",
+      "confused_photos": 5
+    },
+    {
+      "class_id": "cup_cakes",
+      "recall": 0.94,
+      "photos": 250,
+      "confused_with": "Red velvet cake",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "deviled_eggs",
+      "recall": 0.976,
+      "photos": 250,
+      "confused_with": "Fried rice",
+      "confused_photos": 1
+    },
+    {
+      "class_id": "donuts",
+      "recall": 0.928,
+      "photos": 250,
+      "confused_with": "Beignets",
+      "confused_photos": 8
+    },
+    {
+      "class_id": "dumplings",
+      "recall": 0.932,
+      "photos": 250,
+      "confused_with": "Gyoza",
+      "confused_photos": 12
+    },
+    {
+      "class_id": "edamame",
+      "recall": 1.0,
+      "photos": 250,
+      "confused_with": null,
+      "confused_photos": 0
+    },
+    {
+      "class_id": "eggs_benedict",
+      "recall": 0.948,
+      "photos": 250,
+      "confused_with": "Croque madame",
+      "confused_photos": 6
+    },
+    {
+      "class_id": "escargots",
+      "recall": 0.948,
+      "photos": 250,
+      "confused_with": "French onion soup",
+      "confused_photos": 2
+    },
+    {
+      "class_id": "falafel",
+      "recall": 0.872,
+      "photos": 250,
+      "confused_with": "Crab cakes",
+      "confused_photos": 13
+    },
+    {
+      "class_id": "filet_mignon",
+      "recall": 0.772,
+      "photos": 250,
+      "confused_with": "Steak",
+      "confused_photos": 29
+    },
+    {
+      "class_id": "fish_and_chips",
+      "recall": 0.952,
+      "photos": 250,
+      "confused_with": "Fried calamari",
+      "confused_photos": 2
+    },
+    {
+      "class_id": "foie_gras",
+      "recall": 0.744,
+      "photos": 250,
+      "confused_with": "Scallops",
+      "confused_photos": 9
+    },
+    {
+      "class_id": "french_fries",
+      "recall": 0.944,
+      "photos": 250,
+      "confused_with": "Poutine",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "french_onion_soup",
+      "recall": 0.944,
+      "photos": 250,
+      "confused_with": "Hot and sour soup",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "french_toast",
+      "recall": 0.86,
+      "photos": 250,
+      "confused_with": "Bread pudding",
+      "confused_photos": 6
+    },
+    {
+      "class_id": "fried_calamari",
+      "recall": 0.912,
+      "photos": 250,
+      "confused_with": "Onion rings",
+      "confused_photos": 7
+    },
+    {
+      "class_id": "fried_rice",
+      "recall": 0.912,
+      "photos": 250,
+      "confused_with": "Paella",
+      "confused_photos": 6
+    },
+    {
+      "class_id": "frozen_yogurt",
+      "recall": 0.976,
+      "photos": 250,
+      "confused_with": "Ice cream",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "garlic_bread",
+      "recall": 0.856,
+      "photos": 250,
+      "confused_with": "Cheese plate",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "gnocchi",
+      "recall": 0.832,
+      "photos": 250,
+      "confused_with": "Ravioli",
+      "confused_photos": 9
+    },
+    {
+      "class_id": "greek_salad",
+      "recall": 0.948,
+      "photos": 250,
+      "confused_with": "Caesar salad",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "grilled_cheese_sandwich",
+      "recall": 0.924,
+      "photos": 250,
+      "confused_with": "Club sandwich",
+      "confused_photos": 5
+    },
+    {
+      "class_id": "grilled_salmon",
+      "recall": 0.876,
+      "photos": 250,
+      "confused_with": "Crab cakes",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "guacamole",
+      "recall": 0.94,
+      "photos": 250,
+      "confused_with": "Ceviche",
+      "confused_photos": 5
+    },
+    {
+      "class_id": "gyoza",
+      "recall": 0.908,
+      "photos": 250,
+      "confused_with": "Dumplings",
+      "confused_photos": 11
+    },
+    {
+      "class_id": "hamburger",
+      "recall": 0.864,
+      "photos": 250,
+      "confused_with": "Pulled pork sandwich",
+      "confused_photos": 9
+    },
+    {
+      "class_id": "hot_and_sour_soup",
+      "recall": 0.956,
+      "photos": 250,
+      "confused_with": "Pho",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "hot_dog",
+      "recall": 0.908,
+      "photos": 250,
+      "confused_with": "Hamburger",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "huevos_rancheros",
+      "recall": 0.852,
+      "photos": 250,
+      "confused_with": "Breakfast burrito",
+      "confused_photos": 8
+    },
+    {
+      "class_id": "hummus",
+      "recall": 0.912,
+      "photos": 250,
+      "confused_with": "Cheese plate",
+      "confused_photos": 2
+    },
+    {
+      "class_id": "ice_cream",
+      "recall": 0.828,
+      "photos": 250,
+      "confused_with": "Frozen yogurt",
+      "confused_photos": 12
+    },
+    {
+      "class_id": "lasagna",
+      "recall": 0.832,
+      "photos": 250,
+      "confused_with": "French onion soup",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "lobster_bisque",
+      "recall": 0.916,
+      "photos": 250,
+      "confused_with": "Clam chowder",
+      "confused_photos": 10
+    },
+    {
+      "class_id": "lobster_roll_sandwich",
+      "recall": 0.956,
+      "photos": 250,
+      "confused_with": "Hamburger",
+      "confused_photos": 2
+    },
+    {
+      "class_id": "macaroni_and_cheese",
+      "recall": 0.908,
+      "photos": 250,
+      "confused_with": "French onion soup",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "macarons",
+      "recall": 0.976,
+      "photos": 250,
+      "confused_with": "Cupcakes",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "miso_soup",
+      "recall": 0.952,
+      "photos": 250,
+      "confused_with": "Hot and sour soup",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "mussels",
+      "recall": 0.948,
+      "photos": 250,
+      "confused_with": "Oysters",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "nachos",
+      "recall": 0.884,
+      "photos": 250,
+      "confused_with": "Tacos",
+      "confused_photos": 7
+    },
+    {
+      "class_id": "omelette",
+      "recall": 0.836,
+      "photos": 250,
+      "confused_with": "Huevos rancheros",
+      "confused_photos": 6
+    },
+    {
+      "class_id": "onion_rings",
+      "recall": 0.928,
+      "photos": 250,
+      "confused_with": "Fried calamari",
+      "confused_photos": 8
+    },
+    {
+      "class_id": "oysters",
+      "recall": 0.956,
+      "photos": 250,
+      "confused_with": "Mussels",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "pad_thai",
+      "recall": 0.988,
+      "photos": 250,
+      "confused_with": "Apple pie",
+      "confused_photos": 1
+    },
+    {
+      "class_id": "paella",
+      "recall": 0.916,
+      "photos": 250,
+      "confused_with": "Risotto",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "pancakes",
+      "recall": 0.932,
+      "photos": 250,
+      "confused_with": "French toast",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "panna_cotta",
+      "recall": 0.864,
+      "photos": 250,
+      "confused_with": "Strawberry shortcake",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "peking_duck",
+      "recall": 0.948,
+      "photos": 250,
+      "confused_with": "Pork chop",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "pho",
+      "recall": 0.964,
+      "photos": 250,
+      "confused_with": "Ramen",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "pizza",
+      "recall": 0.94,
+      "photos": 250,
+      "confused_with": "Lasagna",
+      "confused_photos": 7
+    },
+    {
+      "class_id": "pork_chop",
+      "recall": 0.732,
+      "photos": 250,
+      "confused_with": "Grilled salmon",
+      "confused_photos": 13
+    },
+    {
+      "class_id": "poutine",
+      "recall": 0.916,
+      "photos": 250,
+      "confused_with": "French fries",
+      "confused_photos": 5
+    },
+    {
+      "class_id": "prime_rib",
+      "recall": 0.884,
+      "photos": 250,
+      "confused_with": "Steak",
+      "confused_photos": 22
+    },
+    {
+      "class_id": "pulled_pork_sandwich",
+      "recall": 0.912,
+      "photos": 250,
+      "confused_with": "Hamburger",
+      "confused_photos": 7
+    },
+    {
+      "class_id": "ramen",
+      "recall": 0.928,
+      "photos": 250,
+      "confused_with": "Pho",
+      "confused_photos": 7
+    },
+    {
+      "class_id": "ravioli",
+      "recall": 0.828,
+      "photos": 250,
+      "confused_with": "Gnocchi",
+      "confused_photos": 7
+    },
+    {
+      "class_id": "red_velvet_cake",
+      "recall": 0.912,
+      "photos": 250,
+      "confused_with": "Chocolate cake",
+      "confused_photos": 6
+    },
+    {
+      "class_id": "risotto",
+      "recall": 0.788,
+      "photos": 250,
+      "confused_with": "Shrimp and grits",
+      "confused_photos": 8
+    },
+    {
+      "class_id": "samosa",
+      "recall": 0.912,
+      "photos": 250,
+      "confused_with": "Baklava",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "sashimi",
+      "recall": 0.928,
+      "photos": 250,
+      "confused_with": "Sushi",
+      "confused_photos": 9
+    },
+    {
+      "class_id": "scallops",
+      "recall": 0.86,
+      "photos": 250,
+      "confused_with": "Shrimp and grits",
+      "confused_photos": 6
+    },
+    {
+      "class_id": "seaweed_salad",
+      "recall": 0.952,
+      "photos": 250,
+      "confused_with": "Beet salad",
+      "confused_photos": 5
+    },
+    {
+      "class_id": "shrimp_and_grits",
+      "recall": 0.94,
+      "photos": 250,
+      "confused_with": "Ravioli",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "spaghetti_bolognese",
+      "recall": 0.964,
+      "photos": 250,
+      "confused_with": "Lasagna",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "spaghetti_carbonara",
+      "recall": 0.964,
+      "photos": 250,
+      "confused_with": "Spaghetti bolognese",
+      "confused_photos": 3
+    },
+    {
+      "class_id": "spring_rolls",
+      "recall": 0.912,
+      "photos": 250,
+      "confused_with": "Samosa",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "steak",
+      "recall": 0.648,
+      "photos": 250,
+      "confused_with": "Filet mignon",
+      "confused_photos": 34
+    },
+    {
+      "class_id": "strawberry_shortcake",
+      "recall": 0.912,
+      "photos": 250,
+      "confused_with": "Cheesecake",
+      "confused_photos": 5
+    },
+    {
+      "class_id": "sushi",
+      "recall": 0.924,
+      "photos": 250,
+      "confused_with": "Sashimi",
+      "confused_photos": 6
+    },
+    {
+      "class_id": "tacos",
+      "recall": 0.868,
+      "photos": 250,
+      "confused_with": "Huevos rancheros",
+      "confused_photos": 6
+    },
+    {
+      "class_id": "takoyaki",
+      "recall": 0.968,
+      "photos": 250,
+      "confused_with": "Crab cakes",
+      "confused_photos": 4
+    },
+    {
+      "class_id": "tiramisu",
+      "recall": 0.86,
+      "photos": 250,
+      "confused_with": "Chocolate mousse",
+      "confused_photos": 8
+    },
+    {
+      "class_id": "tuna_tartare",
+      "recall": 0.808,
+      "photos": 250,
+      "confused_with": "Beef tartare",
+      "confused_photos": 18
+    },
+    {
+      "class_id": "waffles",
+      "recall": 0.948,
+      "photos": 250,
+      "confused_with": "Beignets",
+      "confused_photos": 2
+    }
+  ],
+  "example": [
+    {
+      "name": "Pizza",
+      "p": 0.9019
+    },
+    {
+      "name": "Nachos",
+      "p": 0.0029
+    },
+    {
+      "name": "Lasagna",
+      "p": 0.0024
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.git
+.venv
+.tidy
+.claude
+code-review
+qa
+data/raw
+data/processed
+reports
+models/food101

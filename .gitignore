@@ -1,0 +1,59 @@
+# Secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+*.pem
+*.key
+*credentials*.json
+
+# Raw data and files computed from it. The Food-101 photos may not be redistributed; README.md says where to get them.
+/data/raw/
+/data/processed/
+*.zip
+
+# Trained models. Only the model that the API uses is committed.
+*.pt
+*.pth
+*.onnx
+/models/*
+!/models/classifier.onnx
+!/models/classifier.json
+
+# Reports that show Food-101 photos: local only
+/reports/notebooks/
+/reports/figures/failures.jpg
+/reports/figures/food101_*.jpg
+
+# Working reports: code review, QA runs, and tidy-up plans
+/.tidy/
+/code-review/
+/qa/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Web
+node_modules/
+test-results/
+playwright-report/
+coverage/
+*.log
+
+# Local settings (the preview setting points at a folder on this computer)
+.claude/
+*.local
+*.local.*
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
