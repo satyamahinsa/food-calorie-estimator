@@ -1,102 +1,102 @@
 class,photos,recall,precision,top3,name
 edamame,250,1.0,0.996,1.0,Edamame
-pad_thai,250,0.988,0.9216,0.996,Pad thai
-deviled_eggs,250,0.976,0.9531,0.984,Deviled eggs
-frozen_yogurt,250,0.976,0.9173,0.992,Frozen yogurt
-macarons,250,0.976,0.9721,0.988,Macarons
-cannoli,250,0.972,0.9529,0.98,Cannoli
-takoyaki,250,0.968,0.9453,0.988,Takoyaki
-pho,250,0.964,0.9414,0.988,Pho
-spaghetti_bolognese,250,0.964,0.9602,0.984,Spaghetti bolognese
-spaghetti_carbonara,250,0.964,0.9797,0.988,Spaghetti carbonara
-bibimbap,250,0.96,0.9562,0.98,Bibimbap
-churros,250,0.956,0.9715,0.98,Churros
-hot_and_sour_soup,250,0.956,0.9484,0.992,Hot and sour soup
-lobster_roll_sandwich,250,0.956,0.9598,0.992,Lobster roll sandwich
-oysters,250,0.956,0.956,0.968,Oysters
-fish_and_chips,250,0.952,0.9333,0.984,Fish and chips
-miso_soup,250,0.952,0.9714,0.984,Miso soup
-seaweed_salad,250,0.952,0.9876,0.98,Seaweed salad
-baklava,250,0.948,0.9368,0.98,Baklava
-cheese_plate,250,0.948,0.9151,0.988,Cheese plate
-creme_brulee,250,0.948,0.9368,0.98,Crème brûlée
-eggs_benedict,250,0.948,0.9518,0.988,Eggs Benedict
-escargots,250,0.948,0.9222,0.976,Escargots
-greek_salad,250,0.948,0.9222,0.984,Greek salad
-mussels,250,0.948,0.948,0.98,Mussels
-peking_duck,250,0.948,0.9595,0.968,Peking duck
-waffles,250,0.948,0.9115,0.984,Waffles
-caesar_salad,250,0.944,0.8708,0.976,Caesar salad
-croque_madame,250,0.944,0.9365,0.98,Croque madame
-french_fries,250,0.944,0.9255,0.976,French fries
-french_onion_soup,250,0.944,0.9219,0.992,French onion soup
-cup_cakes,250,0.94,0.9144,0.98,Cupcakes
-guacamole,250,0.94,0.9553,0.988,Guacamole
-pizza,250,0.94,0.9289,0.976,Pizza
-shrimp_and_grits,250,0.94,0.8801,0.988,Shrimp and grits
-beignets,250,0.936,0.907,0.96,Beignets
-club_sandwich,250,0.932,0.9209,0.984,Club sandwich
-dumplings,250,0.932,0.9283,0.972,Dumplings
-pancakes,250,0.932,0.9209,0.984,Pancakes
-caprese_salad,250,0.928,0.9062,0.964,Caprese salad
-donuts,250,0.928,0.9027,0.988,Donuts
-onion_rings,250,0.928,0.9431,0.992,Onion rings
-ramen,250,0.928,0.9393,0.996,Ramen
+pad_thai,250,0.984,0.9179,1.0,Pad thai
+deviled_eggs,250,0.976,0.9531,0.98,Deviled eggs
+frozen_yogurt,250,0.976,0.9173,0.996,Frozen yogurt
+macarons,250,0.976,0.9683,0.988,Macarons
+cannoli,250,0.968,0.9453,0.98,Cannoli
+spaghetti_bolognese,250,0.968,0.9603,0.984,Spaghetti bolognese
+takoyaki,250,0.968,0.9416,0.988,Takoyaki
+spaghetti_carbonara,250,0.964,0.9877,0.988,Spaghetti carbonara
+churros,250,0.96,0.9639,0.976,Churros
+hot_and_sour_soup,250,0.96,0.9449,0.992,Hot and sour soup
+pho,250,0.96,0.9412,0.988,Pho
+seaweed_salad,250,0.96,0.9796,0.988,Seaweed salad
+miso_soup,250,0.956,0.9715,0.988,Miso soup
+oysters,250,0.956,0.9598,0.968,Oysters
+baklava,250,0.952,0.9189,0.98,Baklava
+bibimbap,250,0.952,0.9482,0.984,Bibimbap
+cheese_plate,250,0.952,0.8981,0.988,Cheese plate
+fish_and_chips,250,0.952,0.9482,0.984,Fish and chips
+lobster_roll_sandwich,250,0.952,0.9675,0.992,Lobster roll sandwich
+mussels,250,0.952,0.9482,0.98,Mussels
+caesar_salad,250,0.948,0.8587,0.976,Caesar salad
+croque_madame,250,0.948,0.9331,0.976,Croque madame
+french_fries,250,0.948,0.9368,0.976,French fries
+creme_brulee,250,0.944,0.9255,0.98,Crème brûlée
+eggs_benedict,250,0.944,0.9516,0.988,Eggs Benedict
+escargots,250,0.944,0.9255,0.98,Escargots
+peking_duck,250,0.944,0.9402,0.964,Peking duck
+french_onion_soup,250,0.94,0.9109,0.988,French onion soup
+pizza,250,0.94,0.9252,0.98,Pizza
+waffles,250,0.94,0.918,0.984,Waffles
+greek_salad,250,0.936,0.9176,0.984,Greek salad
+guacamole,250,0.936,0.963,0.988,Guacamole
+onion_rings,250,0.936,0.936,0.992,Onion rings
+pancakes,250,0.936,0.9323,0.98,Pancakes
+beignets,250,0.932,0.8927,0.964,Beignets
+chicken_wings,250,0.932,0.9173,0.976,Chicken wings
+shrimp_and_grits,250,0.932,0.8598,0.984,Shrimp and grits
+club_sandwich,250,0.928,0.9243,0.984,Club sandwich
+cup_cakes,250,0.928,0.9098,0.98,Cupcakes
 sashimi,250,0.928,0.9469,0.964,Sashimi
-grilled_cheese_sandwich,250,0.924,0.8556,0.972,Grilled cheese sandwich
-sushi,250,0.924,0.9277,0.972,Sushi
-chicken_wings,250,0.916,0.9271,0.968,Chicken wings
-clam_chowder,250,0.916,0.9124,0.98,Clam chowder
-lobster_bisque,250,0.916,0.916,0.98,Lobster bisque
-paella,250,0.916,0.9124,0.988,Paella
-poutine,250,0.916,0.9197,0.96,Poutine
-fried_calamari,250,0.912,0.9048,0.96,Fried calamari
-fried_rice,250,0.912,0.9383,0.972,Fried rice
-hummus,250,0.912,0.9157,0.968,Hummus
-pulled_pork_sandwich,250,0.912,0.8872,0.98,Pulled pork sandwich
-red_velvet_cake,250,0.912,0.9157,0.972,Red velvet cake
-samosa,250,0.912,0.9157,0.968,Samosa
-spring_rolls,250,0.912,0.9461,0.96,Spring rolls
-strawberry_shortcake,250,0.912,0.9084,0.968,Strawberry shortcake
-beef_carpaccio,250,0.908,0.9342,0.972,Beef carpaccio
-gyoza,250,0.908,0.9265,0.968,Gyoza
-hot_dog,250,0.908,0.9228,0.96,Hot dog
-macaroni_and_cheese,250,0.908,0.9265,0.98,Macaroni and cheese
-baby_back_ribs,250,0.904,0.8863,0.968,Baby back ribs
-beef_tartare,250,0.9,0.8721,0.972,Beef tartare
-chicken_quesadilla,250,0.888,0.8916,0.968,Chicken quesadilla
-carrot_cake,250,0.884,0.8911,0.956,Carrot cake
-nachos,250,0.884,0.9404,0.964,Nachos
-prime_rib,250,0.884,0.8701,0.964,Prime rib
-grilled_salmon,250,0.876,0.8391,0.948,Grilled salmon
-falafel,250,0.872,0.872,0.964,Falafel
-tacos,250,0.868,0.8715,0.96,Tacos
-hamburger,250,0.864,0.9038,0.972,Hamburger
-panna_cotta,250,0.864,0.8889,0.952,Panna cotta
-bruschetta,250,0.86,0.8776,0.936,Bruschetta
-french_toast,250,0.86,0.8921,0.96,French toast
-scallops,250,0.86,0.8083,0.964,Scallops
-tiramisu,250,0.86,0.874,0.928,Tiramisu
-beet_salad,250,0.856,0.8807,0.936,Beet salad
-crab_cakes,250,0.856,0.8075,0.964,Crab cakes
-garlic_bread,250,0.856,0.8992,0.948,Garlic bread
-chicken_curry,250,0.852,0.8554,0.924,Chicken curry
-huevos_rancheros,250,0.852,0.8256,0.976,Huevos rancheros
-breakfast_burrito,250,0.84,0.8468,0.952,Breakfast burrito
-omelette,250,0.836,0.8566,0.948,Omelette
-gnocchi,250,0.832,0.849,0.948,Gnocchi
-lasagna,250,0.832,0.8631,0.936,Lasagna
-ice_cream,250,0.828,0.9079,0.924,Ice cream
-ravioli,250,0.828,0.8449,0.948,Ravioli
-tuna_tartare,250,0.808,0.8048,0.944,Tuna tartare
-cheesecake,250,0.804,0.8171,0.896,Cheesecake
-risotto,250,0.788,0.8874,0.936,Risotto
-ceviche,250,0.784,0.827,0.908,Ceviche
-chocolate_cake,250,0.78,0.8091,0.928,Chocolate cake
-filet_mignon,250,0.772,0.751,0.94,Filet mignon
-chocolate_mousse,250,0.768,0.7385,0.928,Chocolate mousse
-bread_pudding,250,0.76,0.76,0.908,Bread pudding
-apple_pie,250,0.748,0.806,0.92,Apple pie
-foie_gras,250,0.744,0.8194,0.88,Foie gras
-pork_chop,250,0.732,0.7562,0.896,Pork chop
-steak,250,0.648,0.6429,0.9,Steak
+dumplings,250,0.924,0.9352,0.972,Dumplings
+lobster_bisque,250,0.924,0.9023,0.984,Lobster bisque
+caprese_salad,250,0.92,0.902,0.964,Caprese salad
+donuts,250,0.92,0.9055,0.984,Donuts
+fried_rice,250,0.92,0.935,0.972,Fried rice
+hummus,250,0.92,0.9091,0.964,Hummus
+paella,250,0.92,0.92,0.984,Paella
+poutine,250,0.92,0.9312,0.964,Poutine
+ramen,250,0.92,0.9465,0.988,Ramen
+sushi,250,0.92,0.935,0.968,Sushi
+grilled_cheese_sandwich,250,0.916,0.8327,0.968,Grilled cheese sandwich
+red_velvet_cake,250,0.916,0.9087,0.976,Red velvet cake
+beef_carpaccio,250,0.912,0.9194,0.972,Beef carpaccio
+fried_calamari,250,0.912,0.912,0.96,Fried calamari
+pulled_pork_sandwich,250,0.912,0.8941,0.984,Pulled pork sandwich
+clam_chowder,250,0.908,0.908,0.98,Clam chowder
+gyoza,250,0.908,0.9265,0.972,Gyoza
+samosa,250,0.908,0.9116,0.968,Samosa
+hot_dog,250,0.904,0.9262,0.956,Hot dog
+spring_rolls,250,0.904,0.9378,0.956,Spring rolls
+beef_tartare,250,0.9,0.8824,0.968,Beef tartare
+strawberry_shortcake,250,0.9,0.8893,0.972,Strawberry shortcake
+macaroni_and_cheese,250,0.896,0.9256,0.984,Macaroni and cheese
+baby_back_ribs,250,0.892,0.9065,0.96,Baby back ribs
+nachos,250,0.892,0.9139,0.96,Nachos
+chicken_quesadilla,250,0.888,0.8845,0.96,Chicken quesadilla
+falafel,250,0.888,0.8506,0.964,Falafel
+prime_rib,250,0.888,0.8409,0.96,Prime rib
+carrot_cake,250,0.872,0.9083,0.96,Carrot cake
+hamburger,250,0.872,0.9008,0.98,Hamburger
+grilled_salmon,250,0.864,0.8571,0.94,Grilled salmon
+garlic_bread,250,0.86,0.8811,0.96,Garlic bread
+french_toast,250,0.856,0.903,0.96,French toast
+panna_cotta,250,0.856,0.8917,0.956,Panna cotta
+scallops,250,0.856,0.8168,0.964,Scallops
+tacos,250,0.856,0.888,0.952,Tacos
+tiramisu,250,0.856,0.8699,0.92,Tiramisu
+beet_salad,250,0.848,0.8797,0.94,Beet salad
+bruschetta,250,0.848,0.8724,0.928,Bruschetta
+chicken_curry,250,0.848,0.8653,0.924,Chicken curry
+crab_cakes,250,0.848,0.8185,0.948,Crab cakes
+huevos_rancheros,250,0.848,0.8249,0.972,Huevos rancheros
+breakfast_burrito,250,0.84,0.8607,0.944,Breakfast burrito
+lasagna,250,0.84,0.8468,0.932,Lasagna
+ravioli,250,0.836,0.8327,0.952,Ravioli
+omelette,250,0.828,0.8625,0.932,Omelette
+gnocchi,250,0.816,0.8608,0.956,Gnocchi
+ice_cream,250,0.808,0.9058,0.92,Ice cream
+tuna_tartare,250,0.808,0.8112,0.96,Tuna tartare
+cheesecake,250,0.804,0.8306,0.896,Cheesecake
+chocolate_cake,250,0.804,0.8171,0.94,Chocolate cake
+filet_mignon,250,0.804,0.7128,0.94,Filet mignon
+risotto,250,0.792,0.8761,0.936,Risotto
+ceviche,250,0.776,0.8509,0.9,Ceviche
+chocolate_mousse,250,0.772,0.7175,0.94,Chocolate mousse
+bread_pudding,250,0.764,0.7671,0.908,Bread pudding
+apple_pie,250,0.76,0.8017,0.92,Apple pie
+foie_gras,250,0.716,0.8326,0.868,Foie gras
+pork_chop,250,0.708,0.7284,0.896,Pork chop
+steak,250,0.58,0.6277,0.904,Steak

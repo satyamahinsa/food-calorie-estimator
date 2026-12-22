@@ -3,6 +3,7 @@
 Expected values are recomputed here with plain numpy/csv, never by calling the project's own evaluation code.
 """
 
+import hashlib
 import io
 import json
 import re
@@ -20,7 +21,7 @@ SPLIT = json.loads((ROOT / "configs" / "food101_split.json").read_text(encoding=
 EVAL = json.loads((ROOT / "reports" / "evaluation.json").read_text(encoding="utf-8"))
 ZIP = ROOT / "data" / "raw" / "food101" / "food41.zip"
 PROCESSED = ROOT / "data" / "processed"
-VAL, TEST = (PROCESSED / f"probs_b_convnext_tiny_{s}.npz" for s in ("val", "test"))
+VAL, TEST = (PROCESSED / f"probs_b_convnext_tiny_4bit_{s}.npz" for s in ("val", "test"))
 EXECUTED = ROOT / "reports" / "notebooks"
 
 
@@ -29,7 +30,7 @@ def table() -> pd.DataFrame:
 
 
 def probs(split: str):
-    d = np.load(PROCESSED / f"probs_b_convnext_tiny_{split}.npz")
+    d = np.load(PROCESSED / f"probs_b_convnext_tiny_4bit_{split}.npz")
     names = META["names"]
     y = np.array([names.index(i.split("/")[0]) for i in d["ids"]])
     return d["p"], y
@@ -119,7 +120,13 @@ def test_onnx_outputs_are_probabilities_and_deterministic():
     assert a.shape == (101,) and len(m.names) == 101 and m.names == META["names"]
     assert (a >= 0).all() and abs(float(a.sum()) - 1) < 1e-4
     assert np.array_equal(a, b)
-    assert m.threshold == 0.55
+    assert m.threshold == META["threshold"]
+
+
+def test_model_file_fits_the_page():
+    """The page's host refuses files over 25 MiB, and the fingerprint must belong to this file."""
+    data = (ROOT / "models" / "classifier.onnx").read_bytes()
+    assert len(data) < 25 * 2**20 and hashlib.sha256(data).hexdigest() == META["sha256"]
 
 
 @needs(ZIP, TEST)
@@ -128,7 +135,7 @@ def test_model_agrees_with_cached_test_predictions():
     from src.recognize import Recognizer
 
     m = Recognizer(ROOT / "models" / "classifier.onnx")
-    d = np.load(PROCESSED / "probs_b_convnext_tiny_test.npz")
+    d = np.load(TEST)
     idx = np.linspace(0, len(d["ids"]) - 1, 20).astype(int)
     with zipfile.ZipFile(ZIP) as z:
         for i in idx:
@@ -167,7 +174,7 @@ def test_published_test_metrics_match_raw_predictions():
 
 
 def test_readme_numbers_match_evaluation():
-    """README claims (89.8 %, 96.5 %, 6.0 % unsure, 93.1 %, hardest dishes) must match the generated results."""
+    """README claims (accuracy, top three, unsure, sure, hardest dishes) must match the generated results."""
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     pct = lambda v: f"{v * 100:.1f}"
     for v in (EVAL["top1"], EVAL["top3"], 1 - EVAL["sure"], EVAL["accuracy_sure"]):

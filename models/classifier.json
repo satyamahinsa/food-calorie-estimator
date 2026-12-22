@@ -115,6 +115,7 @@
   0.225
  ],
  "arch": "convnext_tiny",
- "version": "b_convnext_tiny",
- "threshold": 0.55
+ "version": "b_convnext_tiny_4bit",
+ "threshold": 0.55,
+ "sha256": "32ab61ccfca2a7268a4f77941906f27cffdc89afedfea32716d81ad500c1a23f"
 }

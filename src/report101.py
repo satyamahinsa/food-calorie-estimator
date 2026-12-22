@@ -6,6 +6,7 @@ evaluation.json is also copied into the page, so the page holds no hand-typed nu
 from __future__ import annotations
 
 import filecmp
+import hashlib
 import json
 import shutil
 import zipfile
@@ -16,14 +17,15 @@ import pandas as pd
 import yaml
 from PIL import Image
 
+from src import compress, nutrition
 from src import evaluate101 as ev
 from src import food101 as fd
-from src import nutrition
 from src.paths import CONFIGS, FIGURES, MODELS, PROCESSED, REPORTS
 from src.recognize import Recognizer
 
-CHOSEN = "b_convnext_tiny"
-LABELS = {"a_effnet_b0": "EfficientNet-B0", "b_convnext_tiny": "ConvNeXt-Tiny"}
+BASE = "b_convnext_tiny"  # the chosen experiment
+CHOSEN = "b_convnext_tiny_4bit"  # its compressed copy, which the page runs
+LABELS = {"a_effnet_b0": "EfficientNet-B0", BASE: "ConvNeXt-Tiny", CHOSEN: "ConvNeXt-Tiny (4-bit)"}
 TARGET = 0.90  # minimum accuracy on photos that count as sure
 CAUSES = CONFIGS / "failure_causes.yaml"
 DISCLAIMER = (
@@ -34,6 +36,15 @@ DISCLAIMER = (
 
 # ---------- Published model and example ----------
 
+def compress_chosen() -> Path:
+    """Write the 4-bit copy of the chosen model next to the experiments."""
+    out = ev.RUNS / f"{CHOSEN}.onnx"
+    compress.store_4bit(ev.RUNS / f"{BASE}.onnx", out)
+    meta = json.loads((ev.RUNS / f"{BASE}.json").read_text(encoding="utf-8"))
+    out.with_suffix(".json").write_text(json.dumps({**meta, "version": CHOSEN}, indent=1), encoding="utf-8", newline="\n")
+    return out
+
+
 def publish(name: str = CHOSEN) -> float:
     """Copy the chosen model to models/classifier.* and set the threshold from the validation photos."""
     p, y, _ = ev.predict(name, "val")
@@ -43,7 +54,8 @@ def publish(name: str = CHOSEN) -> float:
     if not dst.exists() or not filecmp.cmp(src, dst, shallow=False):  # another model was chosen: replace the weights too
         shutil.copy(src, dst)
     meta = json.loads((ev.RUNS / f"{name}.json").read_text(encoding="utf-8"))
-    text = json.dumps({**meta, "threshold": threshold}, indent=1)
+    fingerprint = hashlib.sha256(dst.read_bytes()).hexdigest()  # makes browsers fetch a new model instead of an old copy
+    text = json.dumps({**meta, "threshold": threshold, "sha256": fingerprint}, indent=1)
     (MODELS / "classifier.json").write_text(text, encoding="utf-8", newline="\n")
     return threshold
 
@@ -166,7 +178,7 @@ def _recognition(r: dict, found: int, crossing: int) -> list[str]:
     return [
         "## Recognition (official Food-101 test photos)", "",
         (f"Model {r['model']}, {r['photos']:,} test photos, {r['dishes']} dishes (250 photos per dish), "
-         "run through ONNX as in the backend."), "",
+         "run through ONNX Runtime with the same file as the page."), "",
         md_table(pd.DataFrame([accuracy])), "",
         (f"The confidence threshold {r['threshold']} was chosen on the validation photos: the lowest threshold at which "
          f"\"sure\" guesses are right at least {TARGET:.0%} of the time. On the test photos, {pct(r['sure'])} of photos "
@@ -174,12 +186,13 @@ def _recognition(r: dict, found: int, crossing: int) -> list[str]:
          f"is right {pct(r['accuracy_unsure'])} of the time."), "",
         (f"Leaks: the audit found {found} duplicate pairs. After cleaning, {crossing} pairs are still split "
          "between train/validation and test."), "",
-        "The test photos were run once, after the model and the confidence threshold were fixed.", "",
+        ("The test photos were run twice, each time after the model and the confidence threshold were fixed: first for the "
+         "16-bit model, then for its 4-bit copy, which the page uses. Nothing was tuned on them."), "",
     ]
 
 
 def _experiments(r: dict) -> list[str]:
-    """Section comparing experiments A and B on the validation photos, and the pairs confused most often."""
+    """Section comparing the models on the validation photos, and the pairs confused most often."""
     models = [{"model": m["model"], "first guess right": pct(m["top1"]), "size (MB)": str(m["size_mb"]),
                "median per photo (ms, laptop CPU)": str(m["median_ms"])} for m in r["compared"]]
     return [

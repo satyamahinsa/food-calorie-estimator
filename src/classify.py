@@ -30,7 +30,7 @@ from torchvision import models
 from torchvision.transforms import v2
 
 MEAN, STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
-RESIZE_RATIO = 256 / 224  # short side before the center crop; used in training and in the ONNX metadata for the backend
+RESIZE_RATIO = 256 / 224  # short side before the center crop; used in training and in the ONNX metadata
 ARCHS = {  # ImageNet weights from torchvision
     "efficientnet_b0": (models.efficientnet_b0, "IMAGENET1K_V1"),
     "convnext_tiny": (models.convnext_tiny, "IMAGENET1K_V1"),

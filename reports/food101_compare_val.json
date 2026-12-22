@@ -9,8 +9,8 @@
   "top3": 0.9347,
   "top5": 0.9543,
   "size_mb": 15.0,
-  "median_ms": 21.5,
-  "p95_ms": 27.5
+  "median_ms": 14.4,
+  "p95_ms": 15.9
  },
  "b_convnext_tiny": {
   "photos": 7575,
@@ -22,8 +22,21 @@
   "top3": 0.9383,
   "top5": 0.9562,
   "size_mb": 55.9,
-  "median_ms": 91.5,
-  "p95_ms": 97.6
+  "median_ms": 62.2,
+  "p95_ms": 67.8
+ },
+ "b_convnext_tiny_4bit": {
+  "photos": 7575,
+  "top1": 0.857,
+  "top1_ci": [
+   0.8495,
+   0.8648
+  ],
+  "top3": 0.9386,
+  "top5": 0.9549,
+  "size_mb": 16.8,
+  "median_ms": 64.3,
+  "p95_ms": 68.5
  },
  "paired": {
   "diff": 0.0154,
@@ -32,5 +45,13 @@
    0.0222
   ],
   "share_better": 1.0
+ },
+ "paired_4bit": {
+  "diff": -0.0017,
+  "ci": [
+   -0.0046,
+   0.0012
+  ],
+  "share_better": 0.1246
  }
 }

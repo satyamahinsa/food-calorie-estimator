@@ -1,4 +1,4 @@
-"""Evaluate the Food-101 classifier through ONNX, the same code the backend uses.
+"""Evaluate the Food-101 classifier through ONNX, with the same files the page can use.
 
 Probabilities are cached in data/processed/ so analyses can be repeated without running the model again.
 """
@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import time
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -18,6 +19,7 @@ from src.paths import MODELS, PROCESSED, REPORTS
 from src.recognize import Recognizer
 
 RUNS = MODELS / "food101"
+WORKERS = 6  # photos handled at the same time; they share one copy of the model
 THRESHOLDS = tuple(round(0.2 + 0.05 * i, 2) for i in range(15))  # confidence thresholds tried: 0.20 to 0.90
 
 
@@ -42,9 +44,9 @@ def predict(name: str, split: str) -> tuple[np.ndarray, np.ndarray, list[str]]:
         d = np.load(cache)
         if list(d["ids"]) == ids:
             return d["p"], y, names
-    model = Recognizer(RUNS / f"{name}.onnx")  # only loaded when the probabilities must be recomputed
-    with zipfile.ZipFile(fd.ZIP) as z:
-        p = np.stack([model.probs(fd.read(z, i)) for i in ids]).astype(np.float32)
+    model = Recognizer(RUNS / f"{name}.onnx", threads=1)  # only loaded when the probabilities must be recomputed
+    with zipfile.ZipFile(fd.ZIP) as z, ThreadPoolExecutor(WORKERS) as pool:
+        p = np.stack(list(pool.map(lambda i: model.probs(fd.read(z, i)), ids))).astype(np.float32)
     np.savez(cache, ids=np.array(ids), p=p)
     return p, y, names
 
@@ -142,14 +144,16 @@ def paired(pa: np.ndarray, pb: np.ndarray, y: np.ndarray, n: int = 5000, seed: i
             "share_better": round(float((means > 0).mean()), 4)}
 
 
-def compare(a: str = "a_effnet_b0", b: str = "b_convnext_tiny", out: Path = REPORTS / "food101_compare_val.json") -> dict:
-    """Compare the experiments on the validation photos; the test photos are not opened here."""
+def compare(a: str = "a_effnet_b0", b: str = "b_convnext_tiny", small: str = "b_convnext_tiny_4bit",
+            out: Path = REPORTS / "food101_compare_val.json") -> dict:
+    """Compare the two experiments and the compressed model on the validation photos; the test photos are not opened here."""
     res, probs = {}, {}
-    for name in (a, b):
+    for name in (a, b, small):
         p, y, _ = predict(name, "val")
         probs[name] = p
         res[name] = {**summary(p, y), "size_mb": size_mb(RUNS / f"{name}.onnx"), **latency(name)}
     res["paired"] = paired(probs[a], probs[b], y)
+    res["paired_4bit"] = paired(probs[b], probs[small], y)  # what the compression costs
     out.write_text(json.dumps(res, indent=1, default=float), encoding="utf-8", newline="\n")
     return res
 

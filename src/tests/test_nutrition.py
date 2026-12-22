@@ -1,8 +1,11 @@
-"""Estimate for one dish: portion scaling, missing portions are not guessed, and totals skip what is not counted."""
+"""Estimate for one dish: portion scaling, missing portions are not guessed, and the page gets the same table."""
+
+import json
 
 import pytest
 
 from src import nutrition as n
+from src.paths import FOODS_JSON
 
 FOODS = n.load_foods()
 
@@ -26,6 +29,11 @@ def test_negative_grams_rejected():
         n.estimate(FOODS["pizza"], -1)
 
 
-def test_total_skips_uncounted():
-    a, b = n.estimate(FOODS["pizza"]), n.estimate(FOODS["ramen"])
-    assert n.total([a, None, b])["kcal"] == pytest.approx(a["kcal"] + b["kcal"])
+def test_page_table_is_current_and_traceable(tmp_path):
+    """foods.json has every dish with a link to its source, and a missing portion stays empty."""
+    assert n.write_page_table(tmp_path / "foods.json").read_bytes() == FOODS_JSON.read_bytes()
+    page = json.loads(FOODS_JSON.read_text(encoding="utf-8"))
+    foods = {f["class_id"]: f for f in page["foods"]}
+    assert page["range"] == [n.RANGE_LOW, n.RANGE_HIGH] and foods.keys() == FOODS.keys()
+    assert all(f["nutrition"]["links"] and all(u.startswith("https://") for u in f["nutrition"]["links"]) for f in foods.values())
+    assert foods["takoyaki"]["portion_g"] is None

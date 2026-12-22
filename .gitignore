@@ -12,7 +12,7 @@ kaggle.json
 /data/processed/
 *.zip
 
-# Trained models. Only the model that the API uses is committed.
+# Trained models. Only the model that the page uses is committed.
 *.pt
 *.pth
 *.onnx

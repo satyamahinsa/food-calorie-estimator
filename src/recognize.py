@@ -1,7 +1,7 @@
 """ONNX classifier inference on the CPU: one photo -> the top three guesses.
 
-Used by the backend and the evaluation, so the evaluation numbers come from the same code that serves
-users. Needs only numpy, Pillow, and onnxruntime.
+Used by the evaluation. The page runs the same file in the browser, with the same steps written in TypeScript; a test in the
+site repo compares the two.
 """
 
 from __future__ import annotations
@@ -49,6 +49,7 @@ class Recognizer:
         self.threshold = self.meta.get("threshold")
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
+        opts.add_session_config_entry("session.disable_quant_qdq", "1")  # unpack 4-bit weights once: twice as fast here
         self.session = ort.InferenceSession(str(model), opts, providers=["CPUExecutionProvider"])
 
     def probs(self, img: Image.Image) -> np.ndarray:
@@ -60,16 +61,3 @@ class Recognizer:
         """The top k guesses as (class name, probability), most confident first."""
         p = self.probs(img)
         return [(self.names[i], float(p[i])) for i in np.argsort(-p)[:k]]
-
-
-class FakeRecognizer:
-    """FAKE results for API tests: a wide photo gets a sure answer, a tall photo an unsure one."""
-
-    kind, version, threshold = "fake", "fake", 0.55
-
-    def top(self, img: Image.Image, k: int = 3) -> list[tuple[str, float]]:
-        """A fixed answer that depends only on the photo's orientation."""
-        sure = img.width >= img.height
-        if sure:
-            return [("pizza", 0.91), ("garlic_bread", 0.03), ("bruschetta", 0.02)][:k]
-        return [("steak", 0.41), ("filet_mignon", 0.38), ("takoyaki", 0.06)][:k]
